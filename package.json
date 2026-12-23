@@ -10,10 +10,12 @@
     "test": "node --test test/*.test.js",
     "smoke": "electron scripts/smoke.js --ozone-platform=headless --no-sandbox",
     "ui-check": "electron scripts/ui-check.js --ozone-platform=headless --no-sandbox",
+    "screenshots": "electron scripts/screenshots.js --ozone-platform=headless --no-sandbox",
     "dist": "packaging/build.sh"
   },
   "devDependencies": {
     "electron": "^45.8.2"
   },
+  "repository": "github:Andy-Vilas/sonamp",
   "desktopName": "sonamp.desktop"
 }

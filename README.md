@@ -1,68 +1,57 @@
 # Sonamp
 
-A Winamp-style controller for Sonos speakers, for Linux. It talks to the speakers directly over your network: no account, no cloud.
+A Sonos controller for Linux that looks and works like classic Winamp. It wears real Winamp 2 skins and talks to your speakers directly over your home network: no account, no cloud.
 
-## Run it
+![Sonamp showing the player, room mixer, queue and library](docs/images/library.png)
 
-Needs Node 22.12 or newer.
+## What it does
 
-```bash
-npm install
-npm start
-```
+- Plays, pauses, skips and seeks in any room, with shuffle and repeat
+- Mixes your rooms on the equalizer's sliders, with bass and treble beside them
+- Groups and ungroups rooms
+- Shows and edits the Sonos queue, even with tens of thousands of songs
+- Browses and searches the music share you have set up in Sonos, plus Sonos favorites and playlists
+- Wears classic Winamp 2 skins (`.wsz`): four are included, and you can drop others on the window
 
-Ubuntu 24.04 and later stop Electron's sandbox for apps started this way. If it ends with "The SUID sandbox helper binary... is not configured correctly", do this once after each `npm install`:
+| | | |
+|---|---|---|
+| ![Amber skin](docs/images/skin-amber.png) | ![Cherry skin](docs/images/skin-cherry.png) | ![Emerald skin](docs/images/skin-emerald.png) |
 
-```bash
-sudo chown root:root node_modules/electron/dist/chrome-sandbox
-sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
-```
+## Install
 
-If `npm install` ends with "Illegal instruction", the CPU lacks AVX (many virtual machines): Electron's unpacker needs it, Electron itself doesn't. Give the VM the host's CPU type.
-
-If no speakers are found (they are on another subnet or VLAN): `npm start -- --host 192.168.1.20`, with the address of any one speaker. It is remembered.
-
-## Install on Bazzite (or any 64-bit Linux)
-
-`npm run dist` makes `dist/sonamp-<version>-linux-x64.tar.gz`, with everything in it. On the other computer:
+For 64-bit (x86-64) Linux. Download `sonamp-<version>-linux-x64.tar.gz` from [Releases](https://github.com/Andy-Vilas/sonamp/releases), then:
 
 ```bash
 tar xzf sonamp-*-linux-x64.tar.gz
 ./sonamp-*-linux-x64/install.sh
 ```
 
-It installs in your home folder, without sudo or rpm-ostree, and appears in the app menu. Run a newer one's `install.sh` to update, or `install.sh --uninstall` to remove it.
+Open **Sonamp** from the app menu. It installs in your home folder without sudo, so it also suits read-only systems such as Bazzite. On Ubuntu 23.10 or later, see [the sandbox note](docs/TROUBLESHOOTING.md#it-doesnt-open-on-ubuntu) first.
 
-## What does what
+To update, run a newer version's `install.sh`. To remove it, run `install.sh --uninstall`.
 
-| Winamp | Sonamp |
-|---|---|
-| Title line | Room and song. Click it to pick another room |
-| Volume | The whole group's volume |
-| Equalizer | **Room mixer**: PREAMP is the group, then one slider per room (up to 8; dimmed names are outside this group), then bass and treble of the active room |
-| ON / AUTO / PRESETS | Sound on or muted / loudness / group rooms |
-| Playlist | The active room's Sonos queue. Double-click plays, Del removes, LIST OPTS clears or saves it |
-| Eject | Library: favorites, playlists, your music share, search |
+You can also [run it from source](docs/DEVELOPMENT.md).
 
-Double-clicking a song in the library adds it to the end of the queue and plays it. Only "Replace the queue" (right-click) empties the queue, after asking.
+## Documentation
 
-Keys: `Z X C V B` previous, play, pause, stop, next. `Space` play/pause, arrows volume and seek, `S` shuffle, `R` repeat, `L` library, `/` search, `1`-`9` rooms.
-
-Skins: any classic Winamp 2 `.wsz`. Drop it on the window, or use the menu (top left, or right-click).
+- [User guide](docs/USER-GUIDE.md): every window, button and key
+- [Troubleshooting](docs/TROUBLESHOOTING.md): no speakers found, it doesn't open, and other problems
+- [Development](docs/DEVELOPMENT.md): running from source, how the code fits together, tests and builds
+- [Changelog](CHANGELOG.md)
 
 ## Limits
 
-- The spectrum animation is decorative. Sonos doesn't share the sound it plays. kbps, kHz and balance aren't available either.
-- Streaming services: their songs play, pause and skip here, and Sonos favorites can be started. Searching inside Spotify and the like needs the Sonos app.
+- The spectrum display is decorative, because Sonos doesn't share the sound it plays.
+- You can't search inside Spotify and other streaming services. What they are playing can be controlled here, and Sonos favorites can be started.
+- The panels are docked in one window. Wayland doesn't let apps position their own windows.
+- It has been tried on Sonos S2 firmware with Play:1, Play:3 and Beam speakers. Reports about other models are welcome.
 
-## Code
+## Privacy
 
-- `sonos/`: discovery, SOAP calls, and `controller.js` with all state and commands
-- `renderer/`: `skin.js` reads skins, `list.js` is the long list, `app.js` the interface
-- `main.js`, `preload.js`: window, settings, skins folder
+Sonamp only contacts devices on your local network, and collects nothing. Sonos speakers accept local commands without a password, so anyone on your network can control them, with or without Sonamp.
 
-`npm test` checks the Sonos side against pretend speakers. `npm run ui-check` clicks through the real window with them. `npm run smoke` looks at your real speakers without changing anything, and saves pictures.
+## Credits and license
 
-## Credits
+[MIT](LICENSE). The skin reader and the bundled skins come from [Soranix](https://github.com/mixooo/Soranix), also MIT: see [LICENSE.soranix](LICENSE.soranix) and [skins/CREDITS.txt](skins/CREDITS.txt).
 
-MIT. The skin reader and the bundled skins come from [Soranix](https://github.com/mixooo/Soranix) (MIT, see `LICENSE.soranix` and `skins/CREDITS.txt`). Not affiliated with Sonos or Winamp.
+Sonamp is an independent project. It is not affiliated with or endorsed by Sonos, Inc. or the owners of Winamp, whose names and trademarks belong to them.
