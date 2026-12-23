@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3
+
+- Updates from the menu: checks GitHub once a day (can be turned off), then downloads, installs and restarts with one click
+- One-command install
+- Fixes the missing icon in the app menu
+
 ## 0.1.2
 
 - New icon for the app menu, taskbar and window

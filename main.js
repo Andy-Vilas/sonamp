@@ -3,13 +3,14 @@ const { app, BrowserWindow, Menu, dialog, ipcMain, screen, shell } = require('el
 const fs = require('fs');
 const path = require('path');
 const { Controller } = require('./sonos/controller');
+const updater = require('./updater');
 
 const BUILTIN = path.join(__dirname, 'skins');
 const userSkins = () => path.join(app.getPath('userData'), 'skins');
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
 const isSkin = n => typeof n === 'string' && /\.(wsz|zip)$/i.test(n) && path.basename(n) === n;
 
-const settings = { room: '', hosts: [], skin: 'Classic.wsz', scale: 2, onTop: false, remaining: false, vis: true, eq: true, pl: true, lib: false, plHeight: 232, x: null, y: null };
+const settings = { room: '', hosts: [], skin: 'Classic.wsz', scale: 2, onTop: false, remaining: false, vis: true, eq: true, pl: true, lib: false, plHeight: 232, autoUpdate: true, updateChecked: 0, x: null, y: null };
 let win = null, saveTimer = 0;
 const sonos = new Controller();
 
@@ -47,7 +48,7 @@ const listSkins = () => {
   return [...new Set([...names(BUILTIN), ...names(userSkins())])].sort((a, b) => a.localeCompare(b));
 };
 const HANDLERS = {
-  settings: () => ({ ...settings }),
+  settings: () => ({ ...settings, version: app.getVersion() }),
   set(changes) {
     for (const [k, v] of Object.entries(changes)) if (Object.hasOwn(settings, k) && k !== 'hosts') settings[k] = v;
     if ('onTop' in changes) win.setAlwaysOnTop(!!changes.onTop);
@@ -78,6 +79,22 @@ const HANDLERS = {
     fs.mkdirSync(userSkins(), { recursive: true });
     fs.writeFileSync(path.join(userSkins(), name), Buffer.from(bytes));
   },
+  // -> { version } when there is a newer one, { none } or { error }
+  async checkUpdate() {
+    try { update = await updater.check(app.getVersion()); settings.updateChecked = Date.now(); saveSoon(); return update ? { version: update.version } : { none: true }; }
+    catch (e) { return { error: e.name === 'Error' ? e.message : 'GitHub can\'t be reached' }; }
+  },
+  async installUpdate() {
+    if (!update || updating) return {};
+    if (path.dirname(process.execPath) !== updater.installDir()) { shell.openExternal(updater.PAGE); return {}; }   // (run from source, or unpacked elsewhere)
+    updating = true; let told = 0;
+    try {
+      const { program, sandboxLost } = await updater.install(update, p => { if (Date.now() - told > 250) { told = Date.now(); send('update', { progress: p }); } });
+      if (sandboxLost) await dialog.showMessageBox(win, { type: 'info', title: 'Sonamp', message: `Sonamp ${update.version} is installed. Before you open it again, run this once in a terminal:`, detail: `sudo chown root:root "${updater.installDir()}/chrome-sandbox" && sudo chmod 4755 "${updater.installDir()}/chrome-sandbox"` });
+      else app.relaunch({ execPath: program, args: process.argv.slice(1).filter((a, i, all) => a !== '--host' && all[i - 1] !== '--host') });
+      app.quit(); return {};
+    } catch (e) { return { error: e.message }; } finally { updating = false; }
+  },
   skinsFolder() { fs.mkdirSync(userSkins(), { recursive: true }); shell.openPath(userSkins()); },
 };
 // items: { id, label, checked, disabled, items }, or null for a line. Resolves with the id picked, or null
@@ -89,6 +106,12 @@ HANDLERS.menu = items => new Promise(resolve => {
   });
   Menu.buildFromTemplate(build(items)).popup({ window: win, callback: () => setTimeout(resolve, 100, null) });
 });
+// once a day, installed copies only
+let update = null, updating = false;
+async function dailyCheck() {
+  if (!settings.autoUpdate || !app.isPackaged || Date.now() - settings.updateChecked < 864e5) return;
+  const r = await HANDLERS.checkUpdate(); if (r.version) send('update', r);
+}
 const slim = items => Array.from(items, it => it && { title: it.title, artist: it.artist, duration: it.duration });
 
 if (!app.requestSingleInstanceLock()) app.quit();
@@ -101,6 +124,7 @@ else {
     sonos.on('queue', q => send('queue', q.items ? { start: q.start, items: slim(q.items) } : q));
     createWindow();
     sonos.start(settings);
+    setTimeout(dailyCheck, 10000); setInterval(dailyCheck, 3600e3);
   });
   app.on('window-all-closed', () => app.quit());
   app.on('before-quit', () => { sonos.stop(); if (saveTimer) writeSettings(); });

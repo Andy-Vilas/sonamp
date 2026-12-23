@@ -18,7 +18,7 @@ curl -m 5 http://SPEAKER_ADDRESS:1400/xml/device_description.xml
 
 ## It doesn't open on Ubuntu
 
-Ubuntu 23.10 and later restrict the sandbox that Electron apps use. Started from a terminal, Sonamp then says "The SUID sandbox helper binary was found, but is not configured correctly". Fix it after each install or update with:
+Ubuntu 23.10 and later restrict the sandbox that Electron apps use. Started from a terminal, Sonamp then says "The SUID sandbox helper binary was found, but is not configured correctly". Fix it once with:
 
 ```bash
 sudo chown root:root ~/.local/share/sonamp-app/chrome-sandbox
@@ -27,7 +27,7 @@ sudo chmod 4755 ~/.local/share/sonamp-app/chrome-sandbox
 
 From source, the file is `node_modules/electron/dist/chrome-sandbox`.
 
-After this, updating or uninstalling still works without sudo.
+Updates keep this, except when the helper itself changed. Sonamp then shows you the command again.
 
 ## It doesn't open, and it isn't that
 

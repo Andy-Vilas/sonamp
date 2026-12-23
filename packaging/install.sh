@@ -18,6 +18,8 @@ fi
 [ -x "$here/app/sonamp" ] || { echo "Run this from the unpacked Sonamp folder."; exit 1; }
 mkdir -p "$data/applications" "$icons"/{scalable,48x48,128x128,256x256}/apps "$(dirname "$bin")"
 rm -rf -- "$dest.new"; cp -rl "$here/app" "$dest.new" 2>/dev/null || { rm -rf -- "$dest.new"; cp -r "$here/app" "$dest.new"; }
+# Ubuntu's sandbox helper was given to root by hand: keep it while it is the same file
+if [ -u "$dest/chrome-sandbox" ] && cmp -s "$dest/chrome-sandbox" "$dest.new/chrome-sandbox"; then mv -f "$dest/chrome-sandbox" "$dest.new/chrome-sandbox"; fi
 rm -rf -- "$dest"; mv "$dest.new" "$dest"
 cp "$dest/resources/app/icons/sonamp.svg" "$icons/scalable/apps/"
 for z in 48 128 256; do cp "$dest/resources/app/icons/sonamp-$z.png" "$icons/${z}x$z/apps/sonamp.png"; done
@@ -28,7 +30,7 @@ Type=Application
 Name=Sonamp
 Comment=Winamp-style controller for Sonos speakers
 Exec="$dest/sonamp"
-Icon=sonamp
+Icon=$dest/resources/app/icons/sonamp-256.png
 Terminal=false
 Categories=AudioVideo;Audio;Player;
 StartupWMClass=sonamp

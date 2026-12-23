@@ -27,6 +27,7 @@ speakers <-- HTTP/SOAP, port 1400 --> sonos/ <--> main.js <-- preload.js --> ren
 | `sonos/soap.js`, `sonos/xml.js` | One UPnP call; a small XML reader |
 | `sonos/controller.js` | All state and every command. No Electron in it |
 | `main.js` | Window, settings, skins folder, native menus, IPC |
+| `updater.js` | Finds, checks and installs a newer GitHub release |
 | `preload.js` | The only functions the page can call |
 | `renderer/skin.js` | Reads `.wsz` files, draws the skin's letters. Adapted from Soranix |
 | `renderer/list.js` | The list that only draws visible rows |
@@ -54,7 +55,7 @@ The last three need no display.
 
 ## Build
 
-`npm run dist` makes `dist/sonamp-<version>-linux-x64.tar.gz`. For a release, raise `version` in `package.json`, add it to `CHANGELOG.md`, run the checks, build, and attach the file to a GitHub release.
+`npm run dist` makes `dist/sonamp-<version>-linux-x64.tar.gz`. For a release, raise `version` in `package.json`, add it to `CHANGELOG.md`, run the checks, build, and attach the `.tar.gz` and `.sha256` files to a GitHub release tagged `v<version>`. Installed copies find it within a day.
 
 ## Contributing
 

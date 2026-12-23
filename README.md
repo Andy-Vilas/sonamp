@@ -21,16 +21,17 @@ A Sonos controller for Linux that looks and works like classic Winamp. It wears 
 
 ## Install
 
-For 64-bit (x86-64) Linux. Download `sonamp-<version>-linux-x64.tar.gz` from [Releases](https://github.com/Andy-Vilas/sonamp/releases), then:
+For 64-bit (x86-64) Linux. In a terminal:
 
 ```bash
-tar xzf sonamp-*-linux-x64.tar.gz
-./sonamp-*-linux-x64/install.sh
+curl -fsSL https://raw.githubusercontent.com/Andy-Vilas/sonamp/main/packaging/get.sh | bash
 ```
 
-Open **Sonamp** from the app menu. It installs in your home folder without sudo, so it also suits read-only systems such as Bazzite. On Ubuntu 23.10 or later, see [the sandbox note](docs/TROUBLESHOOTING.md#it-doesnt-open-on-ubuntu) first.
+Open **Sonamp** from the app menu. It installs in your home folder without sudo, so it also suits read-only systems such as Bazzite. On Ubuntu 23.10 or later, see [the sandbox note](docs/TROUBLESHOOTING.md#it-doesnt-open-on-ubuntu).
 
-To update, run a newer version's `install.sh`. To remove it, run `install.sh --uninstall`.
+**Updates** come through the app: when there is a new version, its menu shows *Update to...*.
+
+To install by hand, download and unpack the `.tar.gz` from [Releases](https://github.com/Andy-Vilas/sonamp/releases) and run its `install.sh`. `install.sh --uninstall` removes Sonamp.
 
 You can also [run it from source](docs/DEVELOPMENT.md).
 
@@ -50,7 +51,7 @@ You can also [run it from source](docs/DEVELOPMENT.md).
 
 ## Privacy
 
-Sonamp only contacts devices on your local network, and collects nothing. Sonos speakers accept local commands without a password, so anyone on your network can control them, with or without Sonamp.
+Sonamp collects nothing. It talks to devices on your local network, and once a day asks GitHub whether there is a new version. You can turn that off in the menu. Sonos speakers accept local commands without a password, so anyone on your network can control them, with or without Sonamp.
 
 ## Credits and license
 

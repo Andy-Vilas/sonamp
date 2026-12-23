@@ -81,6 +81,10 @@ When a list has the keyboard, the arrow keys move through it.
 
 Drop a classic Winamp 2 skin (`.wsz`) on the window, or put it in the skins folder (menu > Skins > Open the skins folder). Winamp 3 and "modern" skins (`.wal`) don't work.
 
+## Updates
+
+Sonamp asks GitHub for a new version once a day and tells you in the title line. Choose *Update to...* in the menu: it downloads, installs and restarts. *Check for updates* looks right away, and *Check for updates daily* turns the daily check off.
+
 ## Where things are kept
 
 Settings are in `~/.config/sonamp/settings.json`, and your own skins in `~/.config/sonamp/skins/`. Uninstalling leaves both.

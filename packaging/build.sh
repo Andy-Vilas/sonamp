@@ -9,8 +9,9 @@ cp -rl node_modules/electron/dist "$app"   # links: takes no space
 mv "$app/electron" "$app/sonamp"; rm -f "$app/resources/default_app.asar"
 find "$app/locales" -type f ! -name 'en-US*' -delete
 mkdir "$app/resources/app"
-cp -r main.js preload.js package.json sonos renderer skins icons LICENSE LICENSE.soranix "$app/resources/app/"
+cp -r main.js preload.js updater.js package.json sonos renderer skins icons LICENSE LICENSE.soranix "$app/resources/app/"
 cp packaging/install.sh README.md "$work/$name/"; chmod +x "$work/$name/install.sh"
 tar -C "$work" --owner=0 --group=0 -czf "$PWD/$work/out.tar.gz" "$name"
 mv "$work/out.tar.gz" "dist/$name.tar.gz"   # only a finished one
+(cd dist && sha256sum "$name.tar.gz" > "$name.tar.gz.sha256")
 ls -lh "dist/$name.tar.gz"

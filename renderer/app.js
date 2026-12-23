@@ -150,7 +150,7 @@ const DOES = {
   alone: async () => { for (const r of st.rooms.filter(r => r.grouped && r.uuid !== st.active)) await ask('group', r.uuid, false); },
   skin: name => useSkin(name), folder: () => host.skinsFolder(), quit: () => host.close(),
   scale: n => { save({ scale: +n }); layout(); }, onTop: () => { save({ onTop: !cfg.onTop }); render(); },
-  vis: () => { save({ vis: !cfg.vis }); }, lib: () => toggle('lib'), eq: () => toggle('eq'), pl: () => toggle('pl'),
+  vis: () => { save({ vis: !cfg.vis }); }, update: () => getUpdate(), autoUpdate: () => save({ autoUpdate: !cfg.autoUpdate }), lib: () => toggle('lib'), eq: () => toggle('eq'), pl: () => toggle('pl'),
   remove: async () => { const p = queue.picked(); if (!p.length) return say('Nothing selected'); if (p.length > 20 && !await host.confirm(`Remove ${p.length.toLocaleString()} songs from the queue?`, 'Remove')) return; if (p.length === queue.items.length) await ask('clear'); else await ask('remove', p.map(i => i + 1)); },
   clear: async () => { if (await host.confirm(`Remove all ${queue.items.length.toLocaleString()} songs from this room's queue?`, 'Clear queue')) ask('clear'); },
   save: async () => { const d = new Date(), name = `Sonamp ${d.toLocaleDateString('sv')} ${d.toLocaleTimeString('sv').slice(0, 5)}`; if (await ask('save', name)) say(`Saved as "${name}"`); },
@@ -162,9 +162,29 @@ async function mainMenu() {
     { id: 'lib', label: 'Library', checked: cfg.lib }, { id: 'eq', label: 'Rooms and tone', checked: cfg.eq }, { id: 'pl', label: 'Queue', checked: cfg.pl }, null,
     { label: 'Skins', items: [...skins.map(n => ({ id: 'skin|' + n, label: n.replace(/\.\w+$/, ''), checked: n === cfg.skin })), null, { id: 'folder', label: 'Open the skins folder' }] },
     { label: 'Size', items: [1, 2, 3].map(n => ({ id: 'scale|' + n, label: `${n}x`, checked: n === cfg.scale })) },
-    { id: 'onTop', label: 'Always on top', checked: cfg.onTop }, { id: 'vis', label: 'Animation', checked: cfg.vis }, null, { id: 'quit', label: 'Quit' }], DOES);
+    { id: 'onTop', label: 'Always on top', checked: cfg.onTop }, { id: 'vis', label: 'Animation', checked: cfg.vis }, null,
+    { id: 'update', label: newVersion ? `Update to ${newVersion}...` : 'Check for updates' }, { id: 'autoUpdate', label: 'Check for updates daily', checked: cfg.autoUpdate }, null, { id: 'quit', label: 'Quit' }], DOES);
 }
 const queueMenu = () => run([{ id: 'remove', label: 'Remove selected', disabled: !queue.sel.size }, { id: 'clear', label: 'Clear the queue...', disabled: !queue.items.length }, null, { id: 'save', label: 'Save as a Sonos playlist', disabled: !queue.items.length }], DOES);
+
+/* ---- updates */
+let newVersion = '';
+host.onUpdate(u => {
+  if (u.version) { newVersion = u.version; say(`Sonamp ${u.version} is out: see the menu`, 15000); }
+  else say(`Updating: ${Math.min(100, Math.round(u.progress * 100))}%`, 60000);
+});
+async function getUpdate() {
+  if (!newVersion) {
+    say('Checking for updates...', 20000);
+    const r = await host.checkUpdate();
+    if (!r.version) return say(r.error ? `Update check: ${r.error}` : `Sonamp ${cfg.version} is the newest`, 4000);
+    newVersion = r.version;
+  }
+  say('', 0);
+  if (!await host.confirm(`Update Sonamp from ${cfg.version} to ${newVersion}? It restarts by itself. The music keeps playing.`, 'Update')) return;
+  say('Updating...', 60000);
+  const r = await host.installUpdate(); if (r.error) say(`Update: ${r.error}`, 8000); else say('', 0);
+}
 
 /* ---- buttons and keys */
 const click = {
