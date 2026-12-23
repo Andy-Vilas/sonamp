@@ -31,7 +31,7 @@ Open **Sonamp** from the app menu. It installs in your home folder without sudo,
 
 **Updates** come through the app: when there is a new version, its menu shows *Update to...*.
 
-To install by hand, download and unpack the `.tar.gz` from [Releases](https://github.com/Andy-Vilas/sonamp/releases) and run its `install.sh`. `install.sh --uninstall` removes Sonamp.
+To install by hand, download and unpack the `.tar.gz` from [Releases](https://github.com/Andy-Vilas/sonamp/releases) and run its `install.sh`. [How to uninstall](docs/USER-GUIDE.md#uninstall).
 
 You can also [run it from source](docs/DEVELOPMENT.md).
 

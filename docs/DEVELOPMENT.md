@@ -32,6 +32,7 @@ speakers <-- HTTP/SOAP, port 1400 --> sonos/ <--> main.js <-- preload.js --> ren
 | `renderer/skin.js` | Reads `.wsz` files, draws the skin's letters. Adapted from Soranix |
 | `renderer/list.js` | The list that only draws visible rows |
 | `renderer/app.js` | The interface |
+| `packaging/` | `build.sh` makes the bundle, `install.sh` goes in it, `get.sh` is the one-command install |
 | `renderer/style.css` | Winamp's layout, in its own pixels |
 
 Things worth knowing before changing them:

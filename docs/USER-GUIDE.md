@@ -19,7 +19,7 @@ Sonamp always controls one **active room**. If that room is in a group, playback
 
 Balance, kbps, kHz, mono and stereo are part of the skin's picture. Sonos has nothing to fill them with.
 
-The menu is behind the top-left corner, or a right-click. It has rooms, grouping, skins, window size (1x, 2x, 3x) and always on top.
+The menu is behind the top-left corner, or a right-click. It has rooms, grouping, skins, window size (1x, 2x, 3x), always on top and updates.
 
 ## Room mixer (the equalizer)
 
@@ -88,3 +88,14 @@ Sonamp asks GitHub for a new version once a day and tells you in the title line.
 ## Where things are kept
 
 Settings are in `~/.config/sonamp/settings.json`, and your own skins in `~/.config/sonamp/skins/`. Uninstalling leaves both.
+
+## Uninstall
+
+Close Sonamp, then:
+
+```bash
+rm -rf ~/.local/share/sonamp-app
+rm -f ~/.local/bin/sonamp ~/.local/share/applications/sonamp.desktop ~/.local/share/icons/hicolor/*/apps/sonamp.{png,svg}
+```
+
+To remove your settings and skins too: `rm -rf ~/.config/sonamp`

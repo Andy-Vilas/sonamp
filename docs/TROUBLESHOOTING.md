@@ -33,6 +33,14 @@ Updates keep this, except when the helper itself changed. Sonamp then shows you 
 
 Run `~/.local/bin/sonamp` in a terminal and read what it prints. If nothing happens at all, it may already be running: a second start only brings up the first window.
 
+## The app menu shows no icon, or an old one
+
+Update to 0.1.3 or later. Desktops remember icons, so log out and back in once if it is still wrong.
+
+## An update fails
+
+Nothing is changed until the download has been checked, so the installed version keeps working. Try again from the menu. "GitHub answered 403" means too many requests from your network: wait an hour. You can always update with the [install command](../README.md#install) instead.
+
 ## "Not possible right now"
 
 The speaker refused. Usually there is nothing to skip to, or the source doesn't allow it: radio can't be seeked, and TV sound can't be paused.
