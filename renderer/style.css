@@ -1,0 +1,98 @@
+/* Winamp 2's layout, in its own pixels; --z makes them bigger. Positions are the classic skin map's. */
+:root { --z: 2 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { overflow: hidden; background: transparent; user-select: none; cursor: default }
+#app { zoom: var(--z); display: flex; align-items: flex-start; width: max-content; font: 8px/12px "Liberation Sans", Arial, sans-serif }
+.hidden { display: none !important }
+canvas, .s, .framed, .framed * { image-rendering: pixelated }
+.win { position: relative; width: 275px; overflow: hidden }
+.win > .body, .s, .bar b, .foot b, canvas, .slider b { position: absolute; display: block }
+.bar { position: absolute; z-index: 2; left: 0; top: 0; width: 275px; height: 14px; -webkit-app-region: drag }
+.bar b { width: 9px; height: 9px; top: 3px; -webkit-app-region: no-drag }
+.s { background-repeat: no-repeat }
+
+/* main */
+#main { height: 116px; background: var(--i-main) }
+#main .bar { background: var(--i-titlebar) -27px -15px }
+body.focus #main .bar { background-position: -27px 0 }
+#main .bar b { background-image: var(--i-titlebar) }
+#m-menu { left: 6px; background-position: 0 0 } #m-menu:active { background-position: 0 -9px }
+#m-min { left: 244px; background-position: -9px 0 } #m-min:active { background-position: -9px -9px }
+#m-shade { left: 254px; background-position: 0 -18px } #m-shade:active { background-position: -9px -18px }
+#m-close { left: 264px; background-position: -18px 0 } #m-close:active { background-position: -18px -9px }
+#main.shade, #eq.shade { height: 14px } .framed.shade { height: 20px !important } .shade > :not(.bar) { display: none }
+.bar .shader { left: 254px }
+#main.shade .bar { background-position: -27px -42px } body.focus #main.shade .bar { background-position: -27px -29px }
+#clutter { left: 10px; top: 22px; width: 8px; height: 43px; background: var(--i-titlebar) -304px 0 }
+#clutter i { position: absolute; left: 0; width: 8px; height: 8px }
+#clutter i:nth-child(1) { top: 3px } #clutter i:nth-child(2) { top: 11px } #clutter i:nth-child(3) { top: 18px } #clutter i:nth-child(4) { top: 25px } #clutter i:nth-child(5) { top: 33px }
+#clutter i:nth-child(2).on { background: var(--i-titlebar) -312px -55px; height: 7px }
+#clutter i:nth-child(4).on { background: var(--i-titlebar) -328px -69px }
+#status { left: 26px; top: 28px; width: 9px; height: 9px; background: var(--i-playpaus) -18px 0 }
+#status.playing { background-position: 0 0 } #status.paused { background-position: -9px 0 }
+#time { left: 36px; top: 26px }
+#vis { left: 24px; top: 43px }
+#marquee { left: 111px; top: 27px }
+#room { position: absolute; left: 109px; top: 23px; width: 158px; height: 13px }
+#stereo { left: 239px; top: 41px; width: 29px; height: 12px; background: var(--i-monoster) 0 -12px }
+#mono { left: 212px; top: 41px; width: 27px; height: 12px; background: var(--i-monoster) -29px -12px }
+#volume { left: 107px; top: 57px; width: 68px; height: 13px; background: var(--i-volume) 0 0 }
+#balance { left: 177px; top: 57px; width: 38px; height: 13px; background: var(--i-balance) -9px 0 }
+#volume b, #balance b { top: 1px; width: 14px; height: 11px; background: var(--i-volume) -15px -422px }
+#volume.held b { background-position: 0 -422px }
+#balance b { left: 12px; background-image: var(--i-balance) }
+#pos { left: 16px; top: 72px; width: 248px; height: 10px; background: var(--i-posbar) 0 0 }
+#pos b { width: 29px; height: 10px; background: var(--i-posbar) -248px 0 } #pos.held b { background-position: -278px 0 }
+#pos.off b { display: none }
+#t-eq { left: 219px; top: 58px; width: 23px; height: 12px; background: var(--i-shufrep) 0 -61px } #t-eq.on { background-position: 0 -73px }
+#t-pl { left: 242px; top: 58px; width: 23px; height: 12px; background: var(--i-shufrep) -23px -61px } #t-pl.on { background-position: -23px -73px }
+#prev, #play, #pause, #stop, #next, #eject { top: 88px; width: 23px; height: 18px; background-image: var(--i-cbuttons); background-position: var(--x) 0 }
+#prev { left: 16px; --x: 0 } #play { left: 39px; --x: -23px } #pause { left: 62px; --x: -46px } #stop { left: 85px; --x: -69px }
+#next { left: 108px; width: 22px; --x: -92px } #eject { left: 136px; top: 89px; width: 22px; height: 16px; --x: -114px }
+#prev:active, #play:active, #pause:active, #stop:active, #next:active { background-position: var(--x) -18px } #eject:active { background-position: var(--x) -16px }
+#shuffle { left: 164px; top: 89px; width: 47px; height: 15px; background: var(--i-shufrep) -28px 0 }
+#shuffle:active { background-position: -28px -15px } #shuffle.on { background-position: -28px -30px } #shuffle.on:active { background-position: -28px -45px }
+#repeat { left: 210px; top: 89px; width: 28px; height: 15px; background: var(--i-shufrep) 0 0 }
+#repeat:active { background-position: 0 -15px } #repeat.on { background-position: 0 -30px } #repeat.on:active { background-position: 0 -45px }
+
+/* equalizer: a mixer for the rooms */
+#eq { height: 116px; background: var(--i-eqmain) 0 0 }
+#eq .bar { background: var(--i-eqmain) 0 -149px } body.focus #eq .bar { background-position: 0 -134px }
+#eq-close { left: 264px; background: var(--i-eqmain) 0 -116px } #eq-close:active { background-position: 0 -125px }
+#eq-on { left: 14px; top: 18px; width: 26px; height: 12px; background: var(--i-eqmain) -10px -119px } #eq-on.on { background-position: -69px -119px }
+#eq-auto { left: 40px; top: 18px; width: 32px; height: 12px; background: var(--i-eqmain) -36px -119px } #eq-auto.on { background-position: -95px -119px }
+#eq-presets { left: 217px; top: 18px; width: 44px; height: 12px; background: var(--i-eqmain) -224px -164px } #eq-presets:active { background-position: -224px -176px }
+#graph { left: 86px; top: 17px }
+.band { position: absolute; top: 38px; width: 14px; height: 63px; background: var(--i-eqmain) -13px -164px }
+.band b { position: absolute; left: 1px; width: 11px; height: 11px; background: var(--i-eqmain) 0 -164px } .band.held b { background-position: 0 -176px }
+.band.off { opacity: .35 }
+#labels { left: 77px; top: 101px }
+
+/* playlist and library: the playlist's frame, any height */
+.framed { height: 232px; background: var(--i-l) 0 20px repeat-y, var(--i-r) 255px 20px repeat-y, var(--c-bg) }
+.framed .bar { height: 20px; background: var(--i-tl-off) 0 0 no-repeat, var(--i-tr-off) 250px 0 no-repeat, var(--i-top-off) 0 0 repeat-x }
+body.focus .framed .bar { background: var(--i-tl) 0 0 no-repeat, var(--i-tr) 250px 0 no-repeat, var(--i-top) 0 0 repeat-x }
+.logo { position: absolute; left: 87px; width: 100px; height: 20px; background: var(--i-logo-off) } body.focus .logo { background: var(--i-logo) }
+.bar .name { left: 100px; top: 4px }
+.framed .bar b { left: 264px } .framed .bar b:active { background: var(--i-pledit) -52px -42px }
+.list { position: absolute; left: 12px; right: 20px; top: 20px; bottom: 38px; overflow-y: scroll; scrollbar-width: none; background: var(--c-bg); color: var(--c-normal); outline: none }
+.space { position: relative; min-height: 100% } .rows { position: absolute; left: 0; right: 0 }
+.row { display: flex; height: 12px; padding: 0 3px; white-space: pre } .row span:first-child { flex: 1; overflow: hidden; text-overflow: ellipsis } .row span:last-child { padding-left: 6px }
+.row.sel { background: var(--c-sel) } .row.cur { color: var(--c-current) }
+.thumb { position: absolute; left: 260px; top: calc(20px + var(--y, 0px)); width: 8px; height: 18px; background: var(--i-pledit) -52px -53px } .thumb:active { background-position: -61px -53px }
+.foot { position: absolute; left: 0; bottom: 0; width: 275px; height: 38px; background: var(--i-bl) 0 0 no-repeat, var(--i-br) 125px 0 no-repeat }
+.foot b { top: 8px; width: 22px; height: 18px }
+#pl-add { left: 14px } #pl-rem { left: 43px } #pl-sel { left: 72px } #pl-misc { left: 101px } #pl-list { left: 231px }
+#pl-info { left: 132px; top: 10px }
+#pl-mini { position: absolute; left: 130px; top: 21px; display: flex } #pl-mini i { width: 9px; height: 10px }
+#pl-time { left: 197px; top: 23px }
+#pl-size { left: 255px; top: 18px; width: 20px; height: 20px; cursor: ns-resize }
+.foot.plain { background: var(--i-bl0) 0 0 no-repeat, var(--i-br0) 255px 0 no-repeat, var(--i-b) 0 0 repeat-x }
+#lib .list { top: 34px } #lib .thumb { top: calc(34px + var(--y, 0px)) }
+.path { position: absolute; left: 12px; right: 20px; top: 20px; height: 14px; display: flex; align-items: center; gap: 3px; padding: 0 2px; background: var(--c-bg); color: var(--c-current); border-bottom: 1px solid var(--c-sel) }
+#lib-path { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+button, input { font: inherit; background: var(--c-bg); color: var(--c-normal); border: 1px solid var(--c-normal) }
+button { height: 12px; line-height: 9px; padding: 0 5px } button:active { background: var(--c-sel) } button:disabled { opacity: .4 }
+#lib-back { border: 0; padding: 0 3px } input { width: 78px; height: 11px; line-height: 9px; padding: 0 2px; outline: none } button:focus-visible, input:focus { border-color: var(--c-current) }
+.foot button { position: absolute; top: 13px } #lib-play { left: 14px } #lib-add { left: 48px }
+#lib-note { position: absolute; left: 108px; width: 140px; top: 13px; height: 12px; padding: 0 3px; background: var(--c-bg); color: var(--c-normal); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: right }

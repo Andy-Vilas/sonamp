@@ -1,0 +1,6 @@
+Classic, Classic Amber, Classic Cherry, Classic Emerald
+  MIT License
+  Copyright (c) 2025 Ted Steen
+  Copyright (c) 2026 fdeox
+
+Taken from Soranix (https://github.com/mixooo/Soranix).

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:">
+<title>Sonamp</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="left">
+    <section class="win" id="main">
+      <div class="bar"><b class="s" id="m-menu" title="Menu"></b><b class="s" id="m-min" title="Minimize"></b><b class="s" id="m-shade" title="Shade"></b><b class="s" id="m-close" title="Close"></b></div>
+      <div class="body">
+        <div class="s" id="clutter"><i data-k="menu" title="Menu"></i><i data-k="onTop" title="Always on top"></i><i data-k="info" title="Track info"></i><i data-k="scale" title="Double size"></i><i data-k="vis" title="Animation (decorative: Sonos doesn't share the sound)"></i></div>
+        <b class="s" id="status"></b>
+        <canvas id="time" width="63" height="13" title="Elapsed / remaining"></canvas>
+        <canvas id="vis" width="76" height="16"></canvas>
+        <canvas id="marquee" width="154" height="6"></canvas>
+        <div id="room" title="Pick a room"></div>
+        <b class="s" id="mono"></b><b class="s" id="stereo"></b>
+        <div class="s slider" id="volume" title="Volume"><b class="s"></b></div>
+        <div class="s slider" id="balance" title="Balance isn't available on Sonos"><b class="s"></b></div>
+        <b class="s" id="t-eq" title="Rooms and tone"></b><b class="s" id="t-pl" title="Queue"></b>
+        <div class="s slider" id="pos" title="Seek"><b class="s"></b></div>
+        <b class="s" id="prev" title="Previous (Z)"></b><b class="s" id="play" title="Play (X)"></b><b class="s" id="pause" title="Pause (C)"></b><b class="s" id="stop" title="Stop (V)"></b><b class="s" id="next" title="Next (B)"></b>
+        <b class="s" id="eject" title="Library (L)"></b><b class="s" id="shuffle" title="Shuffle (S)"></b><b class="s" id="repeat" title="Repeat (R): off, all, one"></b>
+      </div>
+    </section>
+    <section class="win" id="eq">
+      <div class="bar"><b class="shader" title="Shade"></b><b class="s" id="eq-close" title="Close"></b></div>
+      <div class="body">
+        <b class="s" id="eq-on" title="Sound on / muted"></b><b class="s" id="eq-auto" title="Loudness"></b><b class="s" id="eq-presets" title="Group rooms"></b>
+        <canvas id="graph" width="113" height="19"></canvas>
+        <div id="bands"></div>
+        <canvas id="labels" width="180" height="9"></canvas>
+      </div>
+    </section>
+    <section class="win framed" id="pl">
+      <div class="bar"><i class="logo"></i><b class="shader" title="Shade"></b><b id="pl-close" title="Close"></b></div>
+      <div class="list" id="queue" tabindex="0"></div><b class="thumb"></b>
+      <div class="foot"><b id="pl-add" title="Add music"></b><b id="pl-rem" title="Remove"></b><b id="pl-sel" title="Select"></b><b id="pl-misc" title="Go to the playing song"></b><b id="pl-list" title="Queue options"></b>
+        <canvas id="pl-info" width="90" height="6"></canvas><span id="pl-mini"><i data-b="#prev" title="Previous"></i><i data-b="#play" title="Play"></i><i data-b="#pause" title="Pause"></i><i data-b="#stop" title="Stop"></i><i data-b="#next" title="Next"></i><i data-b="#eject" title="Library"></i></span>
+        <canvas id="pl-time" width="25" height="6"></canvas><b id="pl-size" title="Drag to resize"></b></div>
+    </section>
+  </div>
+  <section class="win framed" id="lib">
+    <div class="bar"><canvas class="name" width="74" height="8"></canvas><b class="shader" title="Shade"></b><b id="lib-close" title="Close"></b></div>
+    <div class="path"><button id="lib-back" title="Back (Backspace)">&#9664;</button><span id="lib-path"></span><input id="lib-q" type="text" placeholder="Search" aria-label="Search the library"></div>
+    <div class="list" id="items" tabindex="0"></div><b class="thumb"></b>
+    <div class="foot plain"><button id="lib-play" title="Add to the queue and play">PLAY</button><button id="lib-add" title="Add to the end of the queue">ENQUEUE</button><span id="lib-note"></span></div>
+  </section>
+</div>
+<script src="skin.js"></script>
+<script src="list.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
