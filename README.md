@@ -1,3 +1,5 @@
+<img src="icons/sonamp.svg" width="96" alt="">
+
 # Sonamp
 
 A Sonos controller for Linux that looks and works like classic Winamp. It wears real Winamp 2 skins and talks to your speakers directly over your home network: no account, no cloud.

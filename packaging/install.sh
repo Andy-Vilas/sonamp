@@ -4,16 +4,24 @@ set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 data=${XDG_DATA_HOME:-$HOME/.local/share}
 dest=$data/sonamp-app; bin=$HOME/.local/bin/sonamp
-desktop=$data/applications/sonamp.desktop; icon=$data/icons/hicolor/scalable/apps/sonamp.svg
+desktop=$data/applications/sonamp.desktop; icons=$data/icons/hicolor
+# the menus remember icons: tell them to look again (each only where it exists)
+refresh() {
+  touch "$icons" 2>/dev/null || true
+  if command -v update-desktop-database >/dev/null; then update-desktop-database -q "$data/applications" || true; fi
+  if command -v kbuildsycoca6 >/dev/null; then kbuildsycoca6 >/dev/null 2>&1 || true; fi
+}
 [ "$(id -u)" -ne 0 ] || { echo "Run this as yourself, without sudo."; exit 1; }
 if [ "${1:-}" = --uninstall ]; then
-  rm -rf -- "$dest" "$dest.new"; rm -f -- "$bin" "$desktop" "$icon"; echo "Sonamp removed."; exit 0
+  rm -rf -- "$dest" "$dest.new"; rm -f -- "$bin" "$desktop" "$icons"/{scalable,48x48,128x128,256x256}/apps/sonamp.{svg,png}; refresh; echo "Sonamp removed."; exit 0
 fi
 [ -x "$here/app/sonamp" ] || { echo "Run this from the unpacked Sonamp folder."; exit 1; }
-mkdir -p "$data/applications" "$(dirname "$icon")" "$(dirname "$bin")"
+mkdir -p "$data/applications" "$icons"/{scalable,48x48,128x128,256x256}/apps "$(dirname "$bin")"
 rm -rf -- "$dest.new"; cp -rl "$here/app" "$dest.new" 2>/dev/null || { rm -rf -- "$dest.new"; cp -r "$here/app" "$dest.new"; }
 rm -rf -- "$dest"; mv "$dest.new" "$dest"
-cp "$here/sonamp.svg" "$icon"; ln -sfn "$dest/sonamp" "$bin"
+cp "$dest/resources/app/icons/sonamp.svg" "$icons/scalable/apps/"
+for z in 48 128 256; do cp "$dest/resources/app/icons/sonamp-$z.png" "$icons/${z}x$z/apps/sonamp.png"; done
+ln -sfn "$dest/sonamp" "$bin"
 cat > "$desktop" <<D
 [Desktop Entry]
 Type=Application
@@ -25,5 +33,5 @@ Terminal=false
 Categories=AudioVideo;Audio;Player;
 StartupWMClass=sonamp
 D
-command -v update-desktop-database >/dev/null && update-desktop-database -q "$data/applications" || true
+refresh
 echo "Installed. Open Sonamp from the app menu, or run: $bin"

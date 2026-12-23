@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#5a5c80"/><stop offset="1" stop-color="#25263a"/></linearGradient>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffeeb8"/><stop offset="1" stop-color="#c0943c"/></linearGradient>
+  </defs>
+  <rect x="8" y="2" width="48" height="60" rx="9" fill="url(#panel)"/>
+  <rect x="9" y="3" width="46" height="58" rx="8" fill="none" stroke="#8b8eb4" stroke-width="2"/>
+  <circle cx="32" cy="14" r="7" fill="#07080f"/>
+  <circle cx="32" cy="14" r="3.6" fill="url(#gold)"/>
+  <circle cx="32" cy="41" r="17" fill="#07080f"/>
+  <circle cx="32" cy="41" r="12.5" fill="none" stroke="#22e03c" stroke-width="4"/>
+  <circle cx="32" cy="41" r="5.5" fill="#22e03c"/>
+</svg>

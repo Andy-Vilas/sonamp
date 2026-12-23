@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- New icon for the app menu, taskbar and window
+
 ## 0.1.1 (2026-12-23)
 
 - Finds speakers when a firewall drops the replies to its search, by checking the local network directly

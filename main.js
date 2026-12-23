@@ -31,7 +31,7 @@ function createWindow() {
   win = new BrowserWindow({
     width: 550, height: 232, ...(seen ? { x, y } : {}), useContentSize: true,
     frame: false, transparent: true, backgroundColor: '#00000000', hasShadow: false,
-    resizable: false, maximizable: false, fullscreenable: false, alwaysOnTop: settings.onTop, title: 'Sonamp',
+    resizable: false, maximizable: false, fullscreenable: false, alwaysOnTop: settings.onTop, title: 'Sonamp', icon: path.join(__dirname, 'icons/sonamp-256.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false },
   });
   win.setMenu(null);
